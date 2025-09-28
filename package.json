@@ -3,6 +3,8 @@
   "version": "1.0.0",
   "description": "A simple Node.js utility for logging system, memory, CPU, and network information.",
   "main": "index.js",
+  "types": "index.d.ts",
+
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
@@ -13,10 +15,11 @@
     "logger",
     "pease"
   ],
-  "author": "Pease Ernest <your-email@example.com>",
+  "author": "Pease Ernest ",
   "license": "MIT",
   "dependencies": {
-    "ernest-logger": "^1.0.0",
-    "ping": "^0.4.4"
+    "ernest-logger": "^1.1.0",
+    "ping": "^0.4.4",
+    "systeminformation": "^5.27.10"
   }
 }

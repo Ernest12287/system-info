@@ -1,66 +1,134 @@
 
 # 📊 System Info Library
 
-A simple, Node.js-based utility for logging system, memory, CPU, and network information to the console with styled, emoji-filled logs. It's perfect for quick diagnostics and creating clear, consistent output in your development environment.
+[![npm version](https://img.shields.io/npm/v/@peaseernest/system-info.svg)](https://www.npmjs.com/package/@peaseernest/system-info)
+[![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Node.js](https://img.shields.io/badge/node-%3E%3D14.0-green.svg)](https://nodejs.org/)
+[![Made with ❤️ by Pease](https://img.shields.io/badge/made%20by-Pease%20Ernest-orange.svg)](https://github.com/peaseernest)
+
+A simple, Node.js-based utility for logging system, memory, CPU, disk, battery, and network information to the console with styled, emoji-filled logs. It's perfect for quick diagnostics, developer dashboards, and expressive system introspection.
+
+---
 
 ## ✨ Features
 
-  * **System Info:** Logs details like platform, architecture, hostname, and uptime.
-  * **Memory Info:** Provides a breakdown of total, used, and free memory in a human-readable format.
-  * **CPU Info:** Displays CPU model, core count, and speed.
-  * **Network Latency:** Pings a specified host (e.g., Google) and reports the latency.
-  * **Styled Logs:** Uses `ernest-logger` to ensure all output is clean, color-coded, and includes emojis.
-  * **Simple API:** All functions are named clearly to describe their purpose.
+- **System Info:** Logs platform, architecture, hostname, uptime, and CPU count.
+- **Memory Info:** Shows total, used, and free memory with percentage breakdown.
+- **CPU Info:** Displays CPU model, core count, and speed.
+- **Network Latency:** Pings a specified host and reports latency.
+- **Disk Usage:** Logs disk space stats using native system commands.
+- **Battery Info:** Displays battery charge and charging status.
+- **Network Interfaces:** Lists IP addresses and interface names.
+- **Plugin Support:** Inject custom modules to extend functionality.
+- **JSON Output:** Access structured data from any module via `.toJSON()` methods.
+- **Styled Logs:** Uses `ernest-logger` for emoji-rich, color-coded output.
+
+---
 
 ## 📦 Installation
-
-To use this library in your project, simply install it using npm:
 
 ```bash
 npm install @peaseernest/system-info
 ```
 
+---
+
 ## 🚀 Quick Start
 
-Here's a simple example of how to use the library in your code.
-
 ```javascript
-// example.js
-const systemInfo = require('./index.js');
+const systemInfo = require('@peaseernest/system-info');
 
-async function runSystemInfo() {
-  console.log("Starting System Info Demonstration...");
-  
-  // Log all system information at once
-  await systemInfo.logAllInfo(); 
-  
-  console.log("Demonstration Complete!");
+async function runDiagnostics() {
+  await systemInfo.logAllInfo(); // Logs everything
 }
-
-runSystemInfo();
+runDiagnostics();
 ```
+
+---
 
 ## 🎯 API Reference
 
-The library provides several easy-to-use methods for logging different types of information. All methods print directly to the console using the integrated logger.
+### 🔍 Logging Methods
 
 | Method | Description |
 | :--- | :--- |
-| `systemInfo.logBasicInfo()` | Logs the operating system, architecture, hostname, and uptime. |
-| `systemInfo.logMemoryInfo()` | Logs total, used, and free memory. |
-| `systemInfo.logCpuInfo()` | Logs the CPU model, core count, and speed. |
-| `systemInfo.logLatency(host)` | Asynchronously logs the network latency to a specified `host` (e.g., `'google.com'`). Defaults to `google.com`. |
-| `systemInfo.logAllInfo(host)` | Asynchronously logs all system information in a single, comprehensive report. Defaults to `google.com`. |
+| `logBasicInfo()` | Logs OS, architecture, hostname, uptime, and CPU count. |
+| `logMemoryInfo()` | Logs total, used, and free memory with percentage. |
+| `logCpuInfo()` | Logs CPU model, core count, and speed. |
+| `logLatency(host)` | Logs latency to a host (default: `'google.com'`). |
+| `logDiskInfo()` | Logs disk usage using `df -h`. |
+| `logBatteryInfo()` | Logs battery charge and charging status. |
+| `logNetworkInfo()` | Logs IP addresses and interface names. |
+| `logAllInfo(host)` | Logs all of the above in one go. |
+
+### 📦 JSON Access
+
+Each module exposes a `.toJSON()` method for structured data:
+
+```javascript
+const info = systemInfo.toJSON.memory();
+console.log(info.FreePercentage); // e.g. "42.18%"
+```
+
+| Method | Returns |
+| :--- | :--- |
+| `toJSON.basic()` | `{ Platform, Architecture, Hostname, Uptime, CPUs }` |
+| `toJSON.memory()` | `{ Total Memory, Free Memory, Used Memory, Free Percentage }` |
+| `toJSON.cpu()` | `{ CPU Model, Core Count, Speed }` |
+| `toJSON.latency(host)` | `{ Host, Latency }` or `{ error }` |
+| `toJSON.disk()` | `{ output }` or `{ error }` |
+| `toJSON.battery()` | `{ Charge, Status }` or `{ error }` |
+| `toJSON.network()` | `[{ name, family, address }]` |
+
+---
+
+## 🔌 Plugin System
+
+You can inject custom plugins using `use(fn)`:
+
+```javascript
+const systemInfo = require('@peaseernest/system-info');
+
+// Example plugin
+systemInfo.use(async () => {
+  console.log("Custom Plugin ✅");
+});
+
+await systemInfo.logAllInfo(); // Runs built-in + plugins
+```
+
+Plugins can log anything, fetch data, or extend diagnostics.
+
+---
+
+## 🧪 Example Use Case
+
+```javascript
+const systemInfo = require('@peaseernest/system-info');
+
+async function getStats() {
+  const cpu = systemInfo.toJSON.cpu();
+  const battery = await systemInfo.toJSON.battery();
+  console.log({ cpu, battery });
+}
+getStats();
+```
+
+---
 
 ## 🛠️ Contributing
 
-If you find a bug or have an idea for a new feature, feel free to open an issue or submit a pull request on the GitHub repository.
+Only **bug fixes** and **new feature proposals** will be accepted via pull requests. Please open an issue first if you're unsure whether your contribution fits.
+
+---
 
 ## 📜 License
 
-This project is licensed under the MIT License.
+MIT License
 
+---
 
 ## 👨‍💻 Coded By
 
-**Ernest Tech House** in conjunction with programmer **Peasse Ernest**.
+**Ernest Tech House** in collaboration with **Pease Ernest** — blending diagnostics with expressive joy.
+

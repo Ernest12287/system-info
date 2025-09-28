@@ -1,0 +1,13 @@
+@peaseernest/system-info/
+├── index.js              # Main module
+├── utils/                # Helper functions
+│   └── format.js         # formatBytes, formatUptime
+├── modules/              # Feature modules
+│   ├── basic.js
+│   ├── memory.js
+│   ├── cpu.js
+│   ├── latency.js
+│   ├── disk.js
+│   ├── battery.js
+│   ├── network.js
+├── package.json
